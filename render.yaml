@@ -1,39 +1,6 @@
 # ============================================================
 # INTELLIOPS-AI — RENDER DEPLOYMENT BLUEPRINT
 # ============================================================
-#
-# Services:
-#   1. FastAPI Backend (Docker)
-#   2. React + Vite Frontend (Static Site)
-#   3. PostgreSQL Database
-#
-# Region: Singapore
-# Plan: Free tier
-#
-# IMPORTANT:
-# - Free backend services may sleep when inactive.
-# - Free PostgreSQL expires after 30 days.
-# - Container filesystem is ephemeral.
-# - Uploaded files, models, indexes and reports are not persistent.
-#
-# ============================================================
-
-
-# ============================================================
-# DATABASE
-# ============================================================
-
-databases:
-  - name: intelliops-db
-    plan: free
-    region: singapore
-    databaseName: intelliops
-    user: intelliops
-
-
-# ============================================================
-# SERVICES
-# ============================================================
 
 services:
 
@@ -44,7 +11,6 @@ services:
   - type: web
     name: intelliops-api
     runtime: docker
-
     plan: free
     region: singapore
 
@@ -66,13 +32,11 @@ services:
       - key: JWT_SECRET
         generateValue: true
 
-      # PostgreSQL connection
+      # Neon PostgreSQL
       - key: DATABASE_URL
-        fromDatabase:
-          name: intelliops-db
-          property: connectionString
+        sync: false
 
-      # Frontend CORS configuration
+      # Frontend CORS
       - key: CORS_ORIGINS
         sync: false
 
@@ -84,7 +48,7 @@ services:
       - key: MATCHER
         value: numpy
 
-      # Optional Gemini API key
+      # Gemini API
       - key: GEMINI_API_KEY
         sync: false
 
